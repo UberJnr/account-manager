@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Lusive Account Manager - Ultimate Edition</title>
+    <title>Lusive Account Manager - Ultimate V2</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -24,19 +24,19 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div id="statsBox" class="bg-gray-900 border border-gray-800 p-4 rounded-xl flex items-center justify-around shadow-lg">
                 <div class="text-center">
-                    <p class="text-[10px] text-gray-500 uppercase font-black">Disponibles</p>
+                    <p class="text-[10px] text-gray-500 uppercase font-black tracking-tighter">Disponibles</p>
                     <p id="count-active" class="text-2xl font-bold text-green-500">0</p>
                 </div>
                 <div class="h-8 w-[1px] bg-gray-800"></div>
                 <div class="text-center">
-                    <p class="text-[10px] text-gray-500 uppercase font-black">Archivés</p>
+                    <p class="text-[10px] text-gray-500 uppercase font-black tracking-tighter">Archivés</p>
                     <p id="count-arch" class="text-2xl font-bold text-blue-500">0</p>
                 </div>
             </div>
             <div class="md:col-span-2 relative">
                 <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
-                <input type="text" id="searchInput" oninput="render()" placeholder="Rechercher un email, une note ou une info..." 
-                    class="w-full h-full bg-gray-900 border border-gray-800 rounded-xl pl-12 pr-4 text-white focus:ring-2 focus:ring-blue-600 outline-none transition">
+                <input type="text" id="searchInput" oninput="render()" placeholder="Rechercher par email, mot de passe ou note..." 
+                    class="w-full h-full bg-gray-900 border border-gray-800 rounded-xl pl-12 pr-4 text-white focus:ring-2 focus:ring-blue-600 outline-none transition shadow-inner">
             </div>
         </div>
 
@@ -46,43 +46,32 @@
         </div>
 
         <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 mb-8 shadow-inner">
-            <label class="block text-xs font-bold text-gray-400 mb-2 uppercase italic tracking-wider italic">Importer des lignes brutes :</label>
-            <textarea id="bulkInput" rows="3" placeholder="Colle ton stock ici..." 
+            <label class="block text-xs font-bold text-gray-400 mb-2 uppercase italic tracking-wider">Importer en masse (tous formats acceptés) :</label>
+            <textarea id="bulkInput" rows="3" placeholder="Colle ton stock brut ici..." 
                 class="w-full bg-gray-800 border-gray-700 rounded-lg p-3 text-white focus:ring-2 outline-none border font-mono text-xs mb-3"></textarea>
             <button onclick="processBulk()" id="addBtn" class="w-full py-3 rounded-lg font-bold transition uppercase text-white shadow-lg">
-                <i class="fas fa-plus-circle mr-2"></i> Ajouter au stock
+                <i class="fas fa-plus-circle mr-2"></i> Injecter dans le stock
             </button>
         </div>
 
-        <div class="flex justify-between items-end mb-3 px-2">
-            <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-2">
-                <i class="fas fa-bolt text-yellow-500"></i> Comptes Prêts
-            </h2>
-            <button onclick="clearAll('db')" class="text-[10px] text-red-500 hover:underline uppercase font-bold">Vider la liste</button>
-        </div>
         <div id="accountContainer" class="grid grid-cols-1 gap-3 mb-12"></div>
-
         <div class="border-t border-gray-800 pt-10 px-2">
-            <div class="flex justify-between items-end mb-3">
-                <h2 class="text-[10px] font-bold text-gray-600 uppercase tracking-widest flex items-center gap-2">
-                    <i class="fas fa-archive"></i> Historique
-                </h2>
-                <button onclick="clearAll('arch')" class="text-[10px] text-red-500 hover:underline uppercase font-bold">Vider l'archive</button>
-            </div>
+            <h2 class="text-[10px] font-bold text-gray-600 uppercase tracking-widest flex items-center gap-2 mb-4">
+                <i class="fas fa-archive"></i> Historique des comptes utilisés
+            </h2>
             <div id="archiveContainer" class="grid grid-cols-1 gap-3 opacity-60"></div>
         </div>
 
         <div class="mt-20 p-6 bg-gray-900/30 rounded-2xl border border-gray-800 flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
             <div class="text-center md:text-left">
-                <h3 class="font-bold text-white uppercase text-xs italic">Export de sécurité</h3>
-                <p class="text-gray-600 text-[10px]">Sauvegarde tes données en fichier .txt régulièrement.</p>
+                <p class="text-gray-600 text-[10px] uppercase font-bold tracking-widest">Export & Backup</p>
             </div>
             <div class="flex gap-3">
-                <button onclick="exportToTXT()" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2 rounded-lg font-bold text-[10px] uppercase transition border border-gray-700 flex items-center gap-2">
-                    <i class="fas fa-download"></i> Exporter .txt
+                <button onclick="exportToTXT()" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2 rounded-lg font-bold text-[10px] uppercase transition border border-gray-700">
+                    <i class="fas fa-file-download mr-2"></i> Télécharger .txt
                 </button>
-                <button onclick="copyFullStock()" class="bg-gray-800 hover:bg-gray-700 text-blue-400 px-5 py-2 rounded-lg font-bold text-[10px] uppercase transition border border-gray-700 flex items-center gap-2">
-                    <i class="fas fa-copy"></i> Copier
+                <button onclick="copyFullStock()" class="bg-gray-800 hover:bg-gray-700 text-blue-400 px-5 py-2 rounded-lg font-bold text-[10px] uppercase transition border border-gray-700">
+                    <i class="fas fa-copy mr-2"></i> Copier tout
                 </button>
             </div>
         </div>
@@ -91,9 +80,9 @@
     <script>
         let currentTab = 'fivem';
         const config = {
-            fivem: { title: 'FiveM Ready', color: 'blue', webmail: 'https://2fa.zone/', shop: 'https://lusive.gg/product/fivem-ready-fresh', db: 'l_v5_f', arch: 'l_v5_f_a' },
-            discord: { title: 'Discord Verified', color: 'purple', webmail: 'https://swiftmail.cc/', shop: 'https://lusive.gg/product/e-mail-verified-phone-verified', db: 'l_v5_d', arch: 'l_v5_d_a' },
-            steam: { title: 'Steam Full Access', color: 'sky', webmail: 'http://tb.dcmya.cn/', shop: 'https://lusive.gg/product/fa-steam-accounts', db: 'l_v5_s', arch: 'l_v5_s_a' }
+            fivem: { title: 'FiveM / Rockstar', color: 'blue', webmail: 'https://2fa.zone/', shop: 'https://lusive.gg/product/fivem-ready-fresh', db: 'l_v6_f', arch: 'l_v6_f_a' },
+            discord: { title: 'Discord Verified', color: 'purple', webmail: 'https://swiftmail.cc/', shop: 'https://lusive.gg/product/e-mail-verified-phone-verified', db: 'l_v6_d', arch: 'l_v6_d_a' },
+            steam: { title: 'Steam Full Access', color: 'sky', webmail: 'http://tb.dcmya.cn/', shop: 'https://lusive.gg/product/fa-steam-accounts', db: 'l_v6_s', arch: 'l_v6_s_a' }
         };
 
         function switchTab(tab) {
@@ -104,10 +93,10 @@
             document.getElementById('pageTitle').className = `text-xl font-bold text-${c.color}-400 uppercase tracking-widest`;
             document.getElementById('addBtn').className = `bg-${c.color}-600 hover:bg-${c.color}-700 w-full py-3 rounded-lg font-bold transition uppercase text-white shadow-lg`;
             ['fivem', 'discord', 'steam'].forEach(t => {
-                document.getElementById(`tab-${t}`).className = tab === t ? `flex-1 py-3 rounded-lg font-bold transition bg-${c.color}-600 text-white shadow-lg` : 'flex-1 py-3 rounded-lg font-bold transition bg-gray-800 text-gray-400 hover:bg-gray-700';
+                document.getElementById(`tab-${t}`).className = tab === t ? `flex-1 py-3 rounded-lg font-bold transition bg-${config[t].color}-600 text-white shadow-lg` : 'flex-1 py-3 rounded-lg font-bold transition bg-gray-800 text-gray-400 hover:bg-gray-700';
             });
             document.getElementById('headerActions').innerHTML = `
-                <a href="${c.shop}" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-bold text-xs transition flex items-center gap-2 uppercase italic shadow-lg shadow-green-900/20"><i class="fas fa-shopping-cart"></i> ACHETER +</a>
+                <a href="${c.shop}" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-bold text-xs transition flex items-center gap-2 uppercase italic"><i class="fas fa-shopping-cart"></i> ACHETER +</a>
                 <a href="${c.webmail}" target="_blank" class="bg-gray-800 hover:bg-gray-700 text-white px-5 py-2 rounded-lg font-bold text-xs transition border border-gray-600 flex items-center gap-2 uppercase text-orange-400"><i class="fas fa-envelope"></i> WEBMAIL</a>
             `;
             render();
@@ -124,19 +113,24 @@
             lines.forEach(line => {
                 if (!line.trim()) return;
                 let c1 = "N/A", c2 = "N/A", c3 = "---";
-                if (currentTab === 'steam') {
+
+                if (currentTab === 'fivem' && line.includes('Rockstar Password:')) {
+                    // Nouveau Format Rockstar/FiveM
+                    c1 = line.match(/E-Mail:\s*([^ |]+)/)?.[1] || "N/A";
+                    c2 = line.match(/Rockstar Password:\s*([^ |]+)/)?.[1] || "N/A";
+                    c3 = "Mail Pass: " + (line.match(/E-Mail Password:\s*([^ |]+)/)?.[1] || "---");
+                } else if (currentTab === 'steam') {
                     const sAcc = line.match(/Steam Account\s*:\s*([^ ]+)/);
                     const sPass = line.match(/Password\s*:\s*([^ ]+)/);
                     const eAcc = line.match(/Email Account\s*:\s*([^ ]+)/);
-                    const passPart = line.split('Password :');
-                    const lastPass = passPart.length > 2 ? passPart[2].split('Webmail')[0].trim() : "---";
+                    const lastPass = line.split('Password :').pop().split('Webmail')[0].trim();
                     c1 = sAcc ? sAcc[1] : "N/A";
                     c2 = sPass ? sPass[1] : "N/A";
-                    c3 = eAcc ? `${eAcc[1]} | ${lastPass}` : "---";
+                    c3 = eAcc ? `Mail: ${eAcc[1]} | ${lastPass}` : "---";
                 } else if (currentTab === 'discord') {
                     const clean = line.replace('Your item:', '').split('webmail login:')[0].trim();
                     const pts = clean.split(':');
-                    c1 = pts[0] || "N/A"; c2 = pts[1] || "N/A"; c3 = "Full Verified";
+                    c1 = pts[0] || "N/A"; c2 = pts[1] || "N/A"; c3 = "Full Access";
                 } else {
                     const pts = line.split(':');
                     c1 = pts[0] || "N/A"; c2 = pts[1] || "N/A"; c3 = pts[2] || "---";
@@ -172,7 +166,7 @@
         }
 
         function deleteAccount(id, isArch) {
-            if(!confirm("Supprimer ce compte ?")) return;
+            if(!confirm("Supprimer ?")) return;
             const c = config[currentTab]; const key = isArch ? c.arch : c.db;
             let list = JSON.parse(localStorage.getItem(key)) || [];
             list = list.filter(a => a.id != id); localStorage.setItem(key, JSON.stringify(list));
@@ -180,48 +174,23 @@
         }
 
         function clearAll(type) {
-            if(!confirm("Vider TOUTE la liste ?")) return;
+            if(!confirm("Vider la liste ?")) return;
             localStorage.removeItem(type === 'db' ? config[currentTab].db : config[currentTab].arch);
             render();
         }
 
         function copy(text) { navigator.clipboard.writeText(text); }
 
-        function exportToTXT() {
-            const c = config[currentTab];
-            const accs = JSON.parse(localStorage.getItem(c.db)) || [];
-            const text = accs.map(a => `${a.col1}:${a.col2} | Note: ${a.note} | Ajout: ${a.date}`).join('\n');
-            const blob = new Blob([text], {type: "text/plain"});
-            const a = document.createElement("a");
-            a.download = `backup_${currentTab}.txt`; a.href = window.URL.createObjectURL(blob); a.click();
-        }
-
-        function copyFullStock() {
-            const c = config[currentTab];
-            const accs = JSON.parse(localStorage.getItem(c.db)) || [];
-            navigator.clipboard.writeText(accs.map(a => `${a.col1}:${a.col2}`).join('\n'));
-            alert("Stock copié !");
-        }
-
         function render() {
             const c = config[currentTab];
             const q = document.getElementById('searchInput').value.toLowerCase();
-            
             const rawAccs = JSON.parse(localStorage.getItem(c.db)) || [];
             const rawArch = JSON.parse(localStorage.getItem(c.arch)) || [];
 
-            // Stats
             document.getElementById('count-active').innerText = rawAccs.length;
             document.getElementById('count-arch').innerText = rawArch.length;
 
-            const filter = (list) => list.filter(a => 
-                a.col1.toLowerCase().includes(q) || 
-                a.col3.toLowerCase().includes(q) || 
-                a.note.toLowerCase().includes(q)
-            );
-
-            const accs = filter(rawAccs);
-            const arch = filter(rawArch);
+            const filter = (l) => l.filter(a => a.col1.toLowerCase().includes(q) || a.col2.toLowerCase().includes(q) || a.note.toLowerCase().includes(q));
             
             const draw = (data, containerId, isArch) => {
                 const container = document.getElementById(containerId);
@@ -232,41 +201,35 @@
                     card.innerHTML = `
                         <div class="flex flex-col md:flex-row border-b border-gray-800/50">
                             <div class="flex-1 grid grid-cols-1 md:grid-cols-3 font-mono text-[11px]">
-                                <div class="p-2 border-r border-gray-800 flex justify-between items-center">
-                                    <span class="truncate text-blue-300 font-bold italic">${acc.col1}</span>
-                                    <button onclick="copy('${acc.col1}')" class="text-gray-600 hover:text-white ml-2"><i class="far fa-copy"></i></button>
-                                </div>
-                                <div class="p-2 border-r border-gray-800 bg-gray-950/30 flex justify-between items-center">
-                                    <span class="truncate text-green-400 font-bold">${acc.col2}</span>
-                                    <button onclick="copy('${acc.col2}')" class="text-gray-600 hover:text-white ml-2"><i class="far fa-copy"></i></button>
-                                </div>
-                                <div class="p-2 flex justify-between items-center bg-gray-900">
-                                    <span class="truncate text-orange-400 text-[9px] font-bold uppercase">${acc.col3}</span>
-                                    <button onclick="copy('${acc.col3}')" class="text-gray-700 hover:text-white ml-2"><i class="far fa-copy text-[10px]"></i></button>
-                                </div>
+                                <div class="p-2 border-r border-gray-800 flex justify-between items-center"><span class="truncate text-blue-300 font-bold">${acc.col1}</span><button onclick="copy('${acc.col1}')" class="text-gray-600 hover:text-white ml-2"><i class="far fa-copy"></i></button></div>
+                                <div class="p-2 border-r border-gray-800 bg-gray-950/30 flex justify-between items-center"><span class="truncate text-green-400 font-bold">${acc.col2}</span><button onclick="copy('${acc.col2}')" class="text-gray-600 hover:text-white ml-2"><i class="far fa-copy"></i></button></div>
+                                <div class="p-2 flex justify-between items-center bg-gray-900"><span class="truncate text-orange-400 text-[9px] font-bold uppercase">${acc.col3}</span><button onclick="copy('${acc.col3}')" class="text-gray-700 ml-2"><i class="far fa-copy"></i></button></div>
                             </div>
                             <div class="bg-gray-800/30 px-3 py-1 flex items-center justify-end gap-4 min-w-[150px]">
-                                ${isArch ? 
-                                    `<button onclick="moveAccount(${acc.id}, true)" class="text-green-500 text-[10px] font-black uppercase hover:text-white">Réactiver</button>` : 
-                                    `<button onclick="moveAccount(${acc.id}, false)" class="text-${c.color}-400 text-[10px] font-black uppercase hover:text-white">Archiver</button>`
-                                }
-                                <button onclick="deleteAccount(${acc.id}, ${isArch})" class="text-red-900 hover:text-red-500 px-2"><i class="fas fa-trash-alt"></i></button>
+                                <button onclick="moveAccount(${acc.id}, ${isArch})" class="text-${isArch?'green':'blue'}-500 text-[10px] font-black uppercase">${isArch?'Réactiver':'Utilisé'}</button>
+                                <button onclick="deleteAccount(${acc.id}, ${isArch})" class="text-red-900 hover:text-red-500"><i class="fas fa-trash-alt"></i></button>
                             </div>
                         </div>
-                        <div class="bg-gray-950/50 p-1 px-2 flex items-center justify-between gap-4">
-                            <div class="flex items-center gap-2 flex-1">
-                                <i class="fas fa-pen text-[8px] text-gray-700"></i>
-                                <input type="text" oninput="updateNote(${acc.id}, this.value, ${isArch})" value="${acc.note || ''}" 
-                                    placeholder="Note..." class="bg-transparent border-none outline-none text-[10px] text-gray-400 w-full italic">
-                            </div>
+                        <div class="bg-gray-950/50 p-1 px-2 flex items-center justify-between">
+                            <input type="text" oninput="updateNote(${acc.id}, this.value, ${isArch})" value="${acc.note || ''}" placeholder="Ajouter une note..." class="bg-transparent outline-none text-[10px] text-gray-500 w-full italic">
                             <span class="text-[9px] text-gray-700 font-mono whitespace-nowrap"><i class="far fa-clock"></i> ${acc.date || '--/--'}</span>
-                        </div>
-                    `;
+                        </div>`;
                     container.appendChild(card);
                 });
             };
-            draw(accs, 'accountContainer', false);
-            draw(arch, 'archiveContainer', true);
+            draw(filter(rawAccs), 'accountContainer', false);
+            draw(filter(rawArch), 'archiveContainer', true);
+        }
+        function exportToTXT() {
+            const c = config[currentTab]; const accs = JSON.parse(localStorage.getItem(c.db)) || [];
+            const text = accs.map(a => `${a.col1}:${a.col2} | Note: ${a.note}`).join('\n');
+            const blob = new Blob([text], {type: "text/plain"}); const a = document.createElement("a");
+            a.download = `stock_${currentTab}.txt`; a.href = window.URL.createObjectURL(blob); a.click();
+        }
+        function copyFullStock() {
+            const c = config[currentTab]; const accs = JSON.parse(localStorage.getItem(c.db)) || [];
+            navigator.clipboard.writeText(accs.map(a => `${a.col1}:${a.col2}`).join('\n'));
+            alert("Stock copié !");
         }
         switchTab('fivem');
     </script>
